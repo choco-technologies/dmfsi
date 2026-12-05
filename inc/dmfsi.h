@@ -86,6 +86,13 @@ typedef struct {
     uint32_t atime;
 } dmfsi_stat_t;
 
+/** Allocation units of a mounted volume. Multiply counts by block_size for bytes. */
+typedef struct {
+    uint64_t block_count;
+    uint64_t free_blocks;
+    uint32_t block_size;
+} dmfsi_statfs_t;
+
 /**
  * @brief Path structure for parsing
  */
@@ -359,6 +366,9 @@ dmod_dmfsi_dif( 2.0, int, _readdir, (dmfsi_context_t ctx, void* dp, dmfsi_dir_en
  * @return DMFSI_OK on success, error code otherwise
  */
 dmod_dmfsi_dif( 2.0, int, _stat, (dmfsi_context_t ctx, const char* path, dmfsi_stat_t* stat) );
+
+/** Optional, read-only query of allocation units on a mounted filesystem. */
+dmod_dmfsi_dif( 1.0, int, _statfs, (dmfsi_context_t ctx, dmfsi_statfs_t* stat) );
 
 /**
  * @brief Delete a file
