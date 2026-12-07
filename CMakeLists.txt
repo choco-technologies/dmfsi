@@ -52,7 +52,9 @@ project(dmfsi)
 dmod_setup_external_module()
 
 set(DMOD_MODULE_NAME dmfsi)
-if(NOT DEFINED DMOD_MODULE_VERSION)
+# The release workflow passes the version with -D (a cache entry). A normal variable of a project that fetches
+# dmfsi (a module with its own version) must not become the version of the DMFSI interface.
+if(NOT DEFINED CACHE{DMOD_MODULE_VERSION})
     set(DMOD_MODULE_VERSION "1.0")
 endif()
 set(DMOD_AUTHOR_NAME "DMOD DMFSI Team")
